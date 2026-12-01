@@ -1,0 +1,39 @@
+class Solution:
+    def fullJustify(self, words: list[str], maxWidth: int) -> list[str]:
+        result=[]
+        n=len(words)
+        i=0
+
+        while i<n:
+            line_words=[]
+            line_letters=0
+
+            while i<n and line_letters+len(words[i])+len(line_words)<=maxWidth:
+                line_words.append(words[i])
+                line_letters+=len(words[i])
+                i+=1
+
+            word_count=len(line_words)
+            if i==n or word_count==1:
+                line=" ".join(line_words)
+                line=line.ljust(maxWidth)
+                result.append(line)
+            
+            else:
+                gaps=word_count-1
+                total_spaces=maxWidth-line_letters
+                spaces=total_spaces//gaps
+                extra_spaces=total_spaces%gaps
+
+                line=""
+                for j in range(gaps):
+                    line+=line_words[j]
+                    line+=" "*spaces
+
+                    if j<extra_spaces:
+                        line+=" "
+                    
+                line+=line_words[-1]
+                result.append(line)
+
+        return result
