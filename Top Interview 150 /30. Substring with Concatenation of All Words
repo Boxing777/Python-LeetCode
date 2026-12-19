@@ -1,0 +1,40 @@
+class Solution:
+    def findSubstring(self, s: str, words: List[str]) -> List[int]:
+        ans=[]
+
+        count_words=len(words)
+        len_word=len(words[0])
+
+        word_map={}
+        for word in words:
+            word_map[word]=word_map.get(word, 0)+1
+        
+        for i in range(len_word):
+            left=i
+            right=i
+            seen={}
+            count=0
+
+            while right+len_word<=len(s):
+                word=s[right:right+len_word]
+                right+=len_word
+
+                if word not in word_map:
+                    left=right
+                    seen.clear()
+                    count=0
+                
+                else:
+                    seen[word]=seen.get(word, 0)+1
+                    count+=1
+
+                    while seen[word]>word_map[word]:
+                        left_word=s[left:left+len_word]
+                        seen[left_word]-=1
+                        count-=1
+                        left+=len_word
+                    
+                    if count==count_words:
+                        ans.append(left)
+                
+        return ans
