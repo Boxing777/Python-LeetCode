@@ -1,0 +1,44 @@
+class Solution:
+    def minWindow(self, s: str, t: str) -> str:
+        if len(s)<len(t):
+            return ""
+
+        need={}
+        for char in t:
+            need[char]=need.get(char, 0)+1
+        
+
+        left=0
+        formed=0
+        required=len(need)
+        min_len=float('inf')
+        ans_start=0
+        window={}
+
+        for right in range(len(s)):
+            char=s[right]
+
+            if char in need:
+                window[char]=window.get(char, 0)+1
+
+                if window[char]==need[char]:
+                    formed+=1
+                
+            while formed==required:
+                if right-left+1 < min_len:
+                    min_len=right-left+1
+                    ans_start=left
+                
+                left_char=s[left]
+                if left_char in need:
+                    window[left_char]-=1
+
+                    if window[left_char]<need[left_char]:
+                        formed-=1
+                
+                left+=1
+            
+        if min_len==float('inf'):
+            return ""
+
+        return s[ans_start:ans_start+min_len]
