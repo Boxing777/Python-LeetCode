@@ -1,0 +1,20 @@
+class Solution:
+    def wordPattern(self, pattern: str, s: str) -> bool:
+        word=s.split()
+        if len(word)!=len(pattern):
+            return False
+        
+        map_p={}
+        map_s={}
+        for i in range(len(word)):
+            if pattern[i] not in map_p:
+                map_p[pattern[i]]=word[i]
+            elif map_p[pattern[i]]!=word[i]:
+                return False
+            
+            if word[i] not in map_s:
+                map_s[word[i]]=pattern[i]
+            elif map_s[word[i]]!=pattern[i]:
+                return False
+        
+        return True
